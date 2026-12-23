@@ -76,6 +76,9 @@ class TestEudrGeojsonMcp(unittest.TestCase):
         self.assertEqual(coffee["commodity"], "Coffee")
         elec = eg.check_eudr_cn_code_scope("85423100")
         self.assertFalse(elec["in_scope_candidate"])
+        hides = eg.check_eudr_cn_code_scope("41010000")
+        self.assertFalse(hides["in_scope_candidate"])
+        self.assertTrue(hides["removed_by_delegated_reg_2026_2102"])
         tl = eg.handle_jsonrpc_message({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
         assert tl is not None
         self.assertEqual(len(tl["result"]["tools"]), 4)

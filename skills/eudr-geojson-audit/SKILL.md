@@ -1,11 +1,11 @@
 ---
 name: eudr-geojson-audit
-description: Validate and repair WGS84 GeoJSON polygons for EU TRACES NT (EUDR 30 Dec 2026 deadline), check the 4-hectare rule, and screen Annex I HS/CN codes offline.
+description: Technical pre-flight GeoJSON geometry checks for EU TRACES NT (Reg. 2023/1115 + 2025/2650 + 2026/2102), 4-hectare Polygon rule, and indicative Annex I HS/CN screening offline.
 ---
 
-# EUDR TRACES NT GeoJSON Audit Skill
+# EUDR TRACES NT GeoJSON Pre-Flight Skill
 
-Validate supplier farm/plot GeoJSON geometries and screen HS/CN commodity codes locally with zero external dependencies (Python 3.10+ stdlib).
+Technical geometry validation only — does **NOT** verify satellite deforestation-free status, harvest legality, or guarantee TRACES NT / regulatory approval. Deadlines: 30 Dec 2026 (medium/large), 30 Jun 2027 (micro/small non-EUTR), 30 Dec 2027 (newly added 2026/2102 items). Cattle hides/leather (`4101`, `4104`, `4107`) were removed by Delegated Reg. (EU) 2026/2102. Plots `<= 4 ha` may use Point or Polygon; plots `> 4 ha` strictly require Polygon.
 
 ## Commands
 

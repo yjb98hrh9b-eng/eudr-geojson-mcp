@@ -13,6 +13,6 @@ body:
   - type: input
     id: txid
     attributes:
-      label: Optional USDT (TRC20) TxID (leave blank to confirm preview first)
-      description: "Address: TAorvWoGSp28P47ANHbsVFQmMgEgPP4xC4 | Contract: TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+      label: USDT (TRC20) TxID (verified advance payment required before custom production)
+      description: "Address: TAorvWoGSp28P47ANHbsVFQmMgEgPP4xC4 | Contract: TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t | Test free in the browser validator first. Technical geometry report only — not legal compliance certification."
       placeholder: "64-hex transaction hash"

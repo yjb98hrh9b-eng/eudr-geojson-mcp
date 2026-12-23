@@ -27,13 +27,16 @@ SERVER_VERSION = "1.0.0"
 PROTOCOL_VERSION = "2024-11-05"
 EARTH_RADIUS_M = 6378137.0
 
+EUDR_REMOVED_BY_2026_2102: dict[str, str] = {
+    "4101": "Raw hides and skins of bovine animals — REMOVED from EUDR Annex I by Commission Delegated Regulation (EU) 2026/2102.",
+    "4104": "Tanned or crust hides and skins of bovine animals — REMOVED from EUDR Annex I by Commission Delegated Regulation (EU) 2026/2102.",
+    "4107": "Leather further prepared after tanning or crusting — REMOVED from EUDR Annex I by Commission Delegated Regulation (EU) 2026/2102.",
+}
+
 EUDR_ANNEX_I_PREFIXES: dict[str, tuple[str, str]] = {
     "0102": ("Cattle", "Live bovine animals (check Annex I exclusions)"),
     "0201": ("Cattle", "Meat of bovine animals, fresh or chilled"),
     "0202": ("Cattle", "Meat of bovine animals, frozen"),
-    "4101": ("Cattle", "Raw hides and skins of bovine animals"),
-    "4104": ("Cattle", "Tanned or crust hides and skins of bovine"),
-    "4107": ("Cattle", "Leather further prepared after tanning"),
     "1801": ("Cocoa", "Cocoa beans, whole or broken"),
     "1802": ("Cocoa", "Cocoa shells, husks, skins and waste"),
     "1803": ("Cocoa", "Cocoa paste"),
@@ -303,20 +306,36 @@ def repair_eudr_geojson(geojson_str_or_path: str, output_path: str | None = None
 
 
 def check_eudr_cn_code_scope(cn_code: str) -> dict[str, Any]:
-    """Screen a 4-8 digit HS/CN code against core EUDR Annex I commodity headings."""
+    """Indicatively screen a 4-8 digit HS/CN code against core EUDR Annex I headings (post-2026/2102)."""
     digits = re.sub(r"\D", "", str(cn_code or ""))
     if len(digits) < 4:
         return {"ok": False, "error": "Provide at least a 4-digit HS/CN heading."}
     h4 = digits[:4]
     h2 = digits[:2]
+    disc = (
+        "Indicative pre-screen only (not legal advice or compliance certification). "
+        "Cannot evaluate mandatory 8-digit CN ex-clauses, 100% recycled exemptions, "
+        "or newly added Delegated Reg. (EU) 2026/2102 derivatives (deferred to 30 Dec 2027). "
+        "Verify current EUR-Lex consolidated Annex I before filing."
+    )
+    if h4 in EUDR_REMOVED_BY_2026_2102:
+        return {
+            "ok": True,
+            "cn_code": digits,
+            "in_scope_candidate": False,
+            "removed_by_delegated_reg_2026_2102": True,
+            "commodity": None,
+            "note": EUDR_REMOVED_BY_2026_2102[h4],
+            "disclaimer": disc,
+        }
     if h4 in EUDR_ANNEX_I_PREFIXES:
         comm, note = EUDR_ANNEX_I_PREFIXES[h4]
-        return {"ok": True, "cn_code": digits, "in_scope_candidate": True, "commodity": comm, "note": note, "disclaimer": "Screening helper only; verify latest EUR-Lex Annex I ex-clauses before filing."}
+        return {"ok": True, "cn_code": digits, "in_scope_candidate": True, "removed_by_delegated_reg_2026_2102": False, "commodity": comm, "note": note, "disclaimer": disc}
     if h2 in {"44", "47", "48", "49"}:
-        return {"ok": True, "cn_code": digits, "in_scope_candidate": True, "commodity": "Wood / Paper", "note": "Check Annex I ex-exclusions (e.g., bamboo, rattan, 100% recycled paper).", "disclaimer": "Screening helper only; verify latest EUR-Lex Annex I ex-clauses before filing."}
+        return {"ok": True, "cn_code": digits, "in_scope_candidate": True, "removed_by_delegated_reg_2026_2102": False, "commodity": "Wood / Paper", "note": "Check Annex I ex-exclusions (e.g., bamboo, rattan, 100% recycled paper; verify exact 8-digit CN).", "disclaimer": disc}
     if h4 == "9401" or h4 == "9403":
-        return {"ok": True, "cn_code": digits, "in_scope_candidate": True, "commodity": "Wood (Seats/Furniture)", "note": "Only wooden seats/furniture (ex-clause applies; non-wood materials excluded).", "disclaimer": "Screening helper only; verify latest EUR-Lex Annex I ex-clauses before filing."}
-    return {"ok": True, "cn_code": digits, "in_scope_candidate": False, "commodity": None, "note": "Not matched in core EUDR Annex I headings list.", "disclaimer": "Screening helper only; verify latest EUR-Lex Annex I ex-clauses before filing."}
+        return {"ok": True, "cn_code": digits, "in_scope_candidate": True, "removed_by_delegated_reg_2026_2102": False, "commodity": "Wood (Seats/Furniture)", "note": "Only wooden seats/furniture (ex-clause applies; non-wood materials excluded).", "disclaimer": disc}
+    return {"ok": True, "cn_code": digits, "in_scope_candidate": False, "removed_by_delegated_reg_2026_2102": False, "commodity": None, "note": "Not matched in core EUDR Annex I headings list (check 2026/2102 newly added derivatives separately).", "disclaimer": disc}
 
 
 TOOLS_SCHEMA = [
