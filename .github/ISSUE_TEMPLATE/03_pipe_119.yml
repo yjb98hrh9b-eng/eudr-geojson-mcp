@@ -1,0 +1,17 @@
+name: "Order $119 Multi-Supplier TRACES Pipeline"
+description: "Order EUDR-PIPE-119 ($119 USDT setup / $39 monthly) — custom supplier validation pipeline."
+title: "[ORDER][EUDR-PIPE-119] "
+labels: ["order", "custom"]
+body:
+  - type: textarea
+    id: spec
+    attributes:
+      label: Integration Scope (no secrets or confidential coordinates)
+      placeholder: "Number of suppliers, CSV/KML/GeoJSON intake formats, ERP target."
+    validations:
+      required: true
+  - type: input
+    id: txid
+    attributes:
+      label: Optional TxID
+      placeholder: "64-hex transaction hash"

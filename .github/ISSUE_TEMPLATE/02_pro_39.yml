@@ -1,0 +1,18 @@
+name: "Claim $39 EUDR Supplier Batch Pro Pack"
+description: "Claim EUDR-PRO-39 ($39 USDT TRC20) — batch GeoJSON auto-fixer + formula .xlsx DDS register."
+title: "[CLAIM][EUDR-PRO-39] "
+labels: ["order", "pro"]
+body:
+  - type: input
+    id: txid
+    attributes:
+      label: Official USDT (TRC20) TxID (39.00 USDT)
+      description: "Address: TAorvWoGSp28P47ANHbsVFQmMgEgPP4xC4 | Contract: TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+      placeholder: "64-hex transaction hash"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Commodity Focus (Coffee / Cocoa / Wood / Rubber / Soya / Palm / Cattle)
+      placeholder: "Optional column mappings or Excel language notes."

@@ -1,0 +1,18 @@
+[project]
+name = "eudr-geojson-mcp"
+version = "1.0.0"
+description = "Zero-dependency MCP server and CLI validating/repairing WGS84 GeoJSON polygons for EU TRACES NT (EUDR 30 Dec 2026) and screening Annex I CN codes."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+eudr-geojson-mcp = "eudr_geojson_mcp:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["eudr_geojson_mcp"]

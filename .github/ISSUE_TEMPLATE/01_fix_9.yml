@@ -1,0 +1,18 @@
+name: "Order $9 Express EUDR GeoJSON Repair"
+description: "Order EUDR-FIX-09 ($9 USDT TRC20) — plot validation report & repair rules for TRACES NT."
+title: "[ORDER][EUDR-FIX-09] "
+labels: ["order"]
+body:
+  - type: textarea
+    id: scope
+    attributes:
+      label: Feature Count / Error Symptoms (do NOT upload private supplier coordinates!)
+      placeholder: "e.g., 45 coffee plots, clockwise winding & self-intersection errors in TRACES NT."
+    validations:
+      required: true
+  - type: input
+    id: txid
+    attributes:
+      label: Optional USDT (TRC20) TxID (leave blank to confirm preview first)
+      description: "Address: TAorvWoGSp28P47ANHbsVFQmMgEgPP4xC4 | Contract: TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+      placeholder: "64-hex transaction hash"
