@@ -45,3 +45,23 @@ Includes open-standard Agent Skill: [`skills/eudr-geojson-audit/SKILL.md`](./ski
 
 
 This technical check provides no legal advice or certification.
+
+---
+
+## Managed 24h Batch Audits & Commercial Integration (AutoOps Studio)
+
+Need a turnkey 24-hour batch run, custom automation adapter, or zero-macro Excel deliverable built on top of this MIT tool?
+
+**Dec-30 EUDR TRACES-NT GeoJSON Preflight & DDS Register**
+
+| Fixed-Price Package | Included Deliverable (24h turnaround) |
+|---|---|
+| **Tier 1 — Express Check ($29 / 24h)** | Validate up to 25 supplier plots (GeoJSON/CSV), CRS/topology/winding report, and CN code screen. |
+| **Tier 2 — Batch Repair ($49 / 24h)** | Validate & repair up to 100 plots into TRACES-NT-ready WGS84 GeoJSON + exception summary. |
+| **Tier 3 — Full DDS Pack ($129 / 24h)** | Up to 500 plots repaired + zero-macro formula `.xlsx` DDS supplier register & executive HTML report. |
+
+- **How ordering works (no upfront risk to either side):**
+  1. Open a structured **[24h Commercial Service Request](https://github.com/yjb98hrh9b-eng/eudr-geojson-mcp/issues/new?template=commercial_service_request.yml)** or email **`24vivo@proton.me`** (`Subject: eudr-geojson-mcp — Tier`).
+  2. Receive written scope confirmation + a locked invoice reference (`A-ORD-...`) supporting **`USDT (TRC20)`** directly or multi-chain **`USDC` (Base / Solana / Arbitrum / Polygon / Ethereum), `BTC`, `ETH`, `SOL`** via non-custodial settlement.
+  3. **Custom production starts only after written scope agreement and verified prepayment.**
+- **Disclosure:** AutoOps Studio is an async-only, AI-assisted engineering studio delivering deterministic, test-verified outputs (no voice/video calls; no legal/regulatory certification).
