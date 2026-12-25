@@ -1,5 +1,7 @@
 # eudr-geojson-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yjb98hrh9b-eng-eudr-geojson-mcp-24c9b599/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yjb98hrh9b-eng-eudr-geojson-mcp-24c9b599)
+
 **Zero-Dependency MCP Server & Offline CLI: Technical RFC 7946 / WGS84 GeoJSON Pre-Flight Validator & Indicative Annex I CN-Code Screener (Reg. (EU) 2023/1115 + 2025/2650 + Delegated Reg. 2026/2102)**
 
 [Technical documentation](https://yjb98hrh9b-eng.github.io/eudr-geojson-mcp/) · [MIT license](LICENSE)
